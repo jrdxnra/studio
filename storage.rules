@@ -1,0 +1,18 @@
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow read access to everyone for all files
+    match /{allPaths=**} {
+      allow read;
+    }
+
+    // Allow write access only to the 'project-images' folder
+    // This rule is a placeholder and should be secured further for production
+    // e.g., by checking for user authentication (request.auth != null)
+    match /project-images/{allPaths=**} {
+      allow write;
+    }
+  }
+}
